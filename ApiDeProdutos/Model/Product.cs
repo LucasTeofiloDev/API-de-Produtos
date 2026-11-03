@@ -1,26 +1,22 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ApiDeProdutos.Model.Base;
 
 namespace ApiDeProdutos.Model
 {
-    [Table("Products")]
-    public class Product
+    [Table("Product")]
+    public class Product : BaseEntitiy
     {
         
-
-        [Column("id")]
-        [Key]
-        [Required]
-        public int Id { get; set; }
-        [Column("nome")]
+        [Column("name")]
         [Required]
         public required string Name { get; set; }
         [Column("price")]
         [Required]
         public decimal Price { get; set; }
-        [Column("categoria")]
+        [Column("category")]
         [Required]
-        public required string Category { get; set; }
+        public required string? Category { get; set; }
 
 
     }

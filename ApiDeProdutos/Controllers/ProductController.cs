@@ -2,6 +2,7 @@
 using ApiDeProdutos.Model;
 using ApiDeProdutos.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using ApiDeProdutos.Data.DTO;
 
 namespace ApiDeProdutos.Controllers
 {
@@ -38,7 +39,7 @@ namespace ApiDeProdutos.Controllers
         }
 
         [HttpPost]
-        public IActionResult CriarProduto([FromBody] Product product)
+        public IActionResult CriarProduto([FromBody] ProductDTO product)
         {
             var createProduct = _productServices.CadastrarProduto(product);
             if (createProduct == null) return NotFound();
@@ -46,7 +47,7 @@ namespace ApiDeProdutos.Controllers
         }
 
         [HttpPut]
-        public IActionResult AtualizarProdutos([FromBody] Product product)
+        public IActionResult AtualizarProdutos([FromBody] ProductDTO product)
         {
             var updateProduct = _productServices.AtualizarProduto(product);
             if (updateProduct == null) return NotFound();
