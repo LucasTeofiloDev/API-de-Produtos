@@ -1,15 +1,14 @@
-﻿using ApiDeProdutos.Model;
-using ApiDeProdutos.Data.DTO;
+﻿using ApiDeProdutos.Data.DTO;
 
 namespace ApiDeProdutos.Services.Interfaces
 {
     public interface IProductServices
     {
 
-        public Product CadastrarProduto(ProductDTO product);
-        public List<ProductDTO> BuscarTodos();
-        public Product? BuscarPorId(int id);
-        public Product AtualizarProduto(ProductDTO product);
+        public ProductResponseDTO CadastrarProduto(ProductRequestDTO product);
+        public List<ProductResponseDTO> BuscarTodos();
+        public ProductResponseDTO? BuscarPorId(int id);
+        public ProductResponseDTO AtualizarProduto(ProductRequestDTO product);
         public void ExcluirProduto(int id);
 
 

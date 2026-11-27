@@ -1,8 +1,6 @@
-﻿using ApiDeProdutos.Configurations;
-using ApiDeProdutos.Model;
+﻿using ApiDeProdutos.Data.DTO;
 using ApiDeProdutos.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using ApiDeProdutos.Data.DTO;
 
 namespace ApiDeProdutos.Controllers
 {
@@ -39,15 +37,19 @@ namespace ApiDeProdutos.Controllers
         }
 
         [HttpPost]
-        public IActionResult CriarProduto([FromBody] ProductDTO product)
+        public IActionResult CriarProduto([FromBody] ProductRequestDTO product)
         {
+            if (product == null)
+            {
+                throw new Exception("Product na CriarProduto é nulo");
+            }
             var createProduct = _productServices.CadastrarProduto(product);
             if (createProduct == null) return NotFound();
             return Ok(createProduct);
         }
 
-        [HttpPut]
-        public IActionResult AtualizarProdutos([FromBody] ProductDTO product)
+        [HttpPut("{id}")]
+        public IActionResult AtualizarProdutos(int id, [FromBody] ProductRequestDTO product)
         {
             var updateProduct = _productServices.AtualizarProduto(product);
             if (updateProduct == null) return NotFound();
@@ -57,7 +59,7 @@ namespace ApiDeProdutos.Controllers
         [HttpDelete("{id}")]
         public IActionResult DeletarProduto(int id)
         {
-            
+
             _productServices.ExcluirProduto(id);
             return NoContent();
 

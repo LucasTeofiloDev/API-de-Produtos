@@ -5,3 +5,6 @@ CREATE TABLE dbo.product (
   [category] varchar(100) NOT NULL,
   PRIMARY KEY ([id])
 )
+
+
+

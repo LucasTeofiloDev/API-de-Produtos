@@ -1,18 +1,19 @@
 ﻿using ApiDeProdutos.Data.Convert.Contract;
-using ApiDeProdutos.Model;
 using ApiDeProdutos.Data.DTO;
+using ApiDeProdutos.Model;
 
 
 
 
 namespace ApiDeProdutos.Data.Convert.Implementations
 {
-    public class ProductConverter : IParse<ProductDTO, Product>
+    public class ProductConverter : IParse<ProductRequestDTO, Product>
     {
-        public Product Parse(ProductDTO origem)
+        public Product Parse(ProductRequestDTO origem)
         {
             return new Product
             {
+
                 Name = origem.Name,
                 Price = origem.Price,
                 Category = origem.Category
@@ -20,10 +21,11 @@ namespace ApiDeProdutos.Data.Convert.Implementations
             };
         }
 
-        public ProductDTO Parse(Product origem)
+        public ProductResponseDTO Parse(Product origem)
         {
-            return new ProductDTO
+            return new ProductResponseDTO
             {
+                Id = origem.Id,
                 Name = origem.Name,
                 Price = origem.Price,
                 Category = origem.Category
@@ -31,12 +33,12 @@ namespace ApiDeProdutos.Data.Convert.Implementations
             };
         }
 
-        public List<Product> ParseList(List<ProductDTO> origem)
+        public List<Product> ParseList(List<ProductRequestDTO> origem)
         {
             return origem.Select(item => Parse(item)).ToList();
         }
 
-        public List<ProductDTO> ParseList(List<Product> origem)
+        public List<ProductResponseDTO> ParseList(List<Product> origem)
         {
             return origem.Select(item => Parse(item)).ToList();
         }

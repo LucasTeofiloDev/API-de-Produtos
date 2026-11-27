@@ -1,9 +1,8 @@
 ﻿using ApiDeProdutos.Data.Convert.Implementations;
+using ApiDeProdutos.Data.DTO;
 using ApiDeProdutos.Model;
-using ApiDeProdutos.Model.Context;
 using ApiDeProdutos.Repository.Interfaces;
 using ApiDeProdutos.Services.Interfaces;
-using ApiDeProdutos.Data.DTO;
 
 namespace ApiDeProdutos.Services.Implementations
 {
@@ -19,14 +18,14 @@ namespace ApiDeProdutos.Services.Implementations
             _converter = converter;
         }
 
-        public Product CadastrarProduto(ProductDTO product)
+        public ProductResponseDTO CadastrarProduto(ProductRequestDTO product)
         {
             var productEntity = _converter.Parse(product);
             var entity = _repository.CadastrarProduto(productEntity);
-            return entity;
+            return _converter.Parse(entity);
         }
 
-        public List<ProductDTO> BuscarTodos()
+        public List<ProductResponseDTO> BuscarTodos()
         {
 
             var products = _repository.BuscarTodos();
@@ -34,17 +33,19 @@ namespace ApiDeProdutos.Services.Implementations
             return productDTOs;
         }
 
-        public Product? BuscarPorId(int id)
+        public ProductResponseDTO? BuscarPorId(int id)
         {
+            var entity = _repository.BuscarPorId(id);
+            if (entity == null) return null;
 
-            return _repository.BuscarPorId(id);
+            return _converter.Parse(entity);
         }
 
-        public Product AtualizarProduto(ProductDTO product)
+        public ProductResponseDTO AtualizarProduto(ProductRequestDTO product)
         {
             var productEntity = _converter.Parse(product);
             var entity = _repository.AtualizarProduto(productEntity);
-            return entity;
+            return _converter.Parse(entity);
         }
 
         public void ExcluirProduto(int id)
