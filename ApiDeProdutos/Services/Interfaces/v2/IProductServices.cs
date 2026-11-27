@@ -1,6 +1,6 @@
-﻿using ApiDeProdutos.Data.DTO;
+﻿using ApiDeProdutos.Data.DTO.v2;
 
-namespace ApiDeProdutos.Services.Interfaces
+namespace ApiDeProdutos.Services.Interfaces.v2
 {
     public interface IProductServices
     {

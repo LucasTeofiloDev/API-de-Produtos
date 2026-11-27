@@ -2,8 +2,8 @@ using ApiDeProdutos.Configurations;
 using ApiDeProdutos.Data.Convert.Implementations;
 using ApiDeProdutos.Repository.Implementations;
 using ApiDeProdutos.Repository.Interfaces;
-using ApiDeProdutos.Services.Implementations;
-using ApiDeProdutos.Services.Interfaces;
+using ApiDeProdutos.Services.Implementations.v1;
+using ApiDeProdutos.Services.Interfaces.v1;
 
 var builder = WebApplication.CreateBuilder(args);
 

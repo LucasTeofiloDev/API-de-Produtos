@@ -1,10 +1,10 @@
 ﻿using ApiDeProdutos.Data.Convert.Implementations;
-using ApiDeProdutos.Data.DTO;
+using ApiDeProdutos.Data.DTO.v1;
 using ApiDeProdutos.Model;
 using ApiDeProdutos.Repository.Interfaces;
-using ApiDeProdutos.Services.Interfaces;
+using ApiDeProdutos.Services.Interfaces.v1;
 
-namespace ApiDeProdutos.Services.Implementations
+namespace ApiDeProdutos.Services.Implementations.v1
 {
     public class ProductServices : IProductServices
     {

@@ -1,11 +1,11 @@
-﻿using ApiDeProdutos.Data.DTO;
-using ApiDeProdutos.Services.Interfaces;
+﻿using ApiDeProdutos.Data.DTO.v2;
+using ApiDeProdutos.Services.Interfaces.v2;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ApiDeProdutos.Controllers
+namespace ApiDeProdutos.Controllers.v2
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/[controller]/v2")]
     public class ProductController : ControllerBase
     {
         private readonly IProductServices _productServices;

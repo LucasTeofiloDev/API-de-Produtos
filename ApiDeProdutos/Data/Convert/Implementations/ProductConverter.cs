@@ -1,5 +1,5 @@
 ﻿using ApiDeProdutos.Data.Convert.Contract;
-using ApiDeProdutos.Data.DTO;
+using ApiDeProdutos.Data.DTO.v1;
 using ApiDeProdutos.Model;
 
 

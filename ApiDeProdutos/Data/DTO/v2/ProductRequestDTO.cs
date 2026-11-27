@@ -1,4 +1,4 @@
-﻿namespace ApiDeProdutos.Data.DTO
+﻿namespace ApiDeProdutos.Data.DTO.v2
 {
     public class ProductRequestDTO
     {

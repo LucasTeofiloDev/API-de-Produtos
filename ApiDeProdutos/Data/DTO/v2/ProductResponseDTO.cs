@@ -1,4 +1,4 @@
-﻿namespace ApiDeProdutos.Data.DTO
+﻿namespace ApiDeProdutos.Data.DTO.v2
 {
     public class ProductResponseDTO
     {
@@ -6,6 +6,6 @@
         public required string Name { get; set; }
 
         public decimal Price { get; set; }
-        public required string Category { get; set; }
+        
     }
 }
