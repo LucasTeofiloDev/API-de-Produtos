@@ -6,6 +6,7 @@ namespace ApiDeProdutos.Controllers.v1
 {
     [ApiController]
     [Route("api/[controller]/v1")]
+    [Route("api/[controller]")]
     public class ProductController : ControllerBase
     {
         private readonly IProductServices _productServices;

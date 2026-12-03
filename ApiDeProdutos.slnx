@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="ApiDeProdutos.Tests/ApiDeProdutos.Tests.csproj" Id="9518dd78-2866-4618-bd66-a1c7290f3cc2" />
   <Project Path="ApiDeProdutos/ApiDeProdutos.csproj" />
 </Solution>

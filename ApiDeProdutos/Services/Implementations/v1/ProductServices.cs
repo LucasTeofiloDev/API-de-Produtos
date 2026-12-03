@@ -1,4 +1,4 @@
-﻿using ApiDeProdutos.Data.Convert.Implementations;
+﻿using ApiDeProdutos.Data.Convert.Implementations.v1;
 using ApiDeProdutos.Data.DTO.v1;
 using ApiDeProdutos.Model;
 using ApiDeProdutos.Repository.Interfaces;

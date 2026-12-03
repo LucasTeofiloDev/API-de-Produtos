@@ -15,8 +15,4 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Services\Implementations\v2\" />
-  </ItemGroup>
-
 </Project>

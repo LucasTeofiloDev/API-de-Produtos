@@ -5,7 +5,7 @@ using ApiDeProdutos.Model;
 
 
 
-namespace ApiDeProdutos.Data.Convert.Implementations
+namespace ApiDeProdutos.Data.Convert.Implementations.v1
 {
     public class ProductConverter : IParse<ProductRequestDTO, Product>
     {
